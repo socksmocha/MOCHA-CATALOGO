@@ -580,7 +580,7 @@ function renderProductos(filtro = '') {
   const lista = productos.filter(p => {
     const okCat = categoriaSel === 'Todo' || p.categoria === categoriaSel;
     return okCat && (p.nombre.toLowerCase().includes(t) || p.id.toString() === t);
-  }).sort((a, b) => (esNuevo(b) - esNuevo(a)));
+  }).sort((a, b) => (esNuevo(a) - esNuevo(b)));  // primero los de mayor descuento ($1), luego el resto
 
   document.getElementById('modelCount').textContent = `Mostrando ${lista.length} modelo(s)`;
 
