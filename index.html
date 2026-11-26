@@ -1,1315 +1,377 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mocha | Catálogo de Medias</title>
-  <style>
-    :root {
-      --azul-header: #0066CC;
-      --amarillo-mocha: #FFD600;
-      --magenta-mocha: #E5007D;
-      --fondo-crema: #F7F5F0;
-      --gris-texto: #333333;
-      --gris-suave: #888888;
-      --blanco: #FFFFFF;
-      --whatsapp-green: #25D366;
-      --rojo-eliminar: #FF3B30;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      background-color: var(--fondo-crema);
-      color: var(--gris-texto);
-      padding-bottom: 90px;
-    }
-
-    /* TOP HEADER */
-    header {
-      background-color: var(--azul-header);
-      padding: 10px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    }
-
-    .brand-container {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-logo-img {
-      height: 40px;
-      width: 40px;
-      border-radius: 8px;
-      object-fit: cover;
-    }
-
-    .brand-text {
-      color: var(--blanco);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-text h1 {
-      font-size: 1.1rem;
-      font-weight: 800;
-      line-height: 1;
-    }
-
-    .brand-text span {
-      font-size: 0.65rem;
-      letter-spacing: 1.5px;
-      opacity: 0.85;
-      text-transform: uppercase;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .bcv-badge {
-      background-color: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      color: var(--blanco);
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 6px 12px;
-      border-radius: 20px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      backdrop-filter: blur(4px);
-    }
-
-    .btn-mi-pedido {
-      background-color: var(--amarillo-mocha);
-      color: var(--gris-texto);
-      border: none;
-      padding: 8px 16px;
-      border-radius: 22px;
-      font-weight: 800;
-      font-size: 0.88rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
-      transition: transform 0.1s ease;
-    }
-
-    .btn-mi-pedido:active {
-      transform: scale(0.95);
-    }
-
-    .badge-cart-count {
-      background-color: var(--magenta-mocha);
-      color: var(--blanco);
-      font-size: 0.75rem;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-left: 2px;
-    }
-
-    /* HERO BANNER */
-    .hero-banner {
-      background: repeating-linear-gradient(
-        135deg,
-        #0b55c4,
-        #0b55c4 22px,
-        #1c3ea5 22px,
-        #1c3ea5 44px
-      );
-      color: var(--blanco);
-      padding: 24px 20px 24px;
-      text-align: left;
-    }
-
-    .hero-title {
-      font-size: 1.8rem;
-      font-weight: 900;
-      line-height: 1.15;
-      margin-bottom: 16px;
-    }
-
-    .hero-title span {
-      color: var(--amarillo-mocha);
-      display: block;
-    }
-
-    .steps-container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .step-pill {
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 20px;
-      padding: 6px 14px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      backdrop-filter: blur(4px);
-    }
-
-    .step-num {
-      background-color: var(--amarillo-mocha);
-      color: var(--gris-texto);
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
-      font-weight: 900;
-    }
-
-    /* CONTENEDOR PRINCIPAL */
-    .main-container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 16px 16px 0;
-    }
-
-    .search-wrapper {
-      position: relative;
-      margin-bottom: 16px;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 13px 18px 13px 44px;
-      border-radius: 25px;
-      border: 1px solid #E2DED5;
-      background-color: var(--blanco);
-      font-size: 0.95rem;
-      outline: none;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 16px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #999999;
-      font-size: 1.1rem;
-    }
-
-    /* CATEGORÍAS */
-    .categories-bar {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 16px;
-      scrollbar-width: none;
-    }
-
-    .categories-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .cat-btn {
-      background-color: var(--blanco);
-      color: var(--gris-texto);
-      border: 1px solid #E2DED5;
-      padding: 8px 20px;
-      border-radius: 20px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s ease;
-    }
-
-    .cat-btn.active {
-      background-color: var(--azul-header);
-      color: var(--blanco);
-      border-color: var(--azul-header);
-    }
-
-    .model-count {
-      color: var(--gris-suave);
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-
-    /* GRID PRODUCTOS */
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    @media (min-width: 650px) {
-      .products-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 18px;
-      }
-    }
-
-    .card {
-      background-color: var(--blanco);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border: 1px solid #ECE8DF;
-    }
-
-    .card-img-wrap {
-      width: 100%;
-      height: 190px;
-      background-color: #F0ECE1;
-      position: relative;
-    }
-
-    .card-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .card-content {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-      justify-content: space-between;
-    }
-
-    .card-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--gris-texto);
-      margin-bottom: 4px;
-      line-height: 1.25;
-    }
-
-    .card-price {
-      font-size: 1.05rem;
-      font-weight: 900;
-      color: var(--magenta-mocha);
-      margin-bottom: 10px;
-    }
-
-    .btn-add {
-      width: 100%;
-      background-color: var(--magenta-mocha);
-      color: var(--blanco);
-      border: none;
-      padding: 9px 0;
-      border-radius: 20px;
-      font-weight: 800;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: background-color 0.2s, transform 0.1s;
-    }
-
-    .btn-add:active {
-      transform: scale(0.97);
-    }
-
-    .card-qty-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background-color: #F2EFE9;
-      border-radius: 20px;
-      padding: 3px;
-    }
-
-    .btn-qty-mini {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: none;
-      background-color: var(--blanco);
-      color: var(--gris-texto);
-      font-weight: 900;
-      font-size: 1rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    }
-
-    .qty-display {
-      font-weight: 800;
-      font-size: 0.9rem;
-    }
-
-    .floating-cart-bar {
-      position: fixed;
-      bottom: 20px;
-      left: 0;
-      right: 0;
-      display: flex;
-      justify-content: center;
-      z-index: 99;
-      pointer-events: none;
-      padding: 0 16px;
-    }
-
-    .btn-view-order {
-      pointer-events: auto;
-      background-color: var(--azul-header);
-      color: var(--blanco);
-      border: none;
-      padding: 12px 24px;
-      border-radius: 30px;
-      font-weight: 800;
-      font-size: 0.95rem;
-      box-shadow: 0 6px 20px rgba(0, 102, 204, 0.4);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      transition: transform 0.2s ease;
-    }
-
-    .btn-view-order:active {
-      transform: scale(0.95);
-    }
-
-    /* MODAL CARRITO */
-    .modal-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(0, 0, 0, 0.5);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 1000;
-      backdrop-filter: blur(2px);
-    }
-
-    .modal-overlay.active {
-      display: flex;
-    }
-
-    .modal-content {
-      background-color: var(--blanco);
-      width: 100%;
-      max-width: 600px;
-      border-top-left-radius: 24px;
-      border-top-right-radius: 24px;
-      overflow: hidden;
-      max-height: 90vh;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 -10px 30px rgba(0,0,0,0.2);
-      animation: slideUp 0.25s ease-out;
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-
-    .modal-header {
-      background-color: var(--azul-header);
-      padding: 16px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: var(--blanco);
-    }
-
-    .modal-header h2 {
-      font-size: 1.25rem;
-      font-weight: 800;
-    }
-
-    .close-modal-btn {
-      background: rgba(255, 255, 255, 0.2);
-      color: var(--blanco);
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 1rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-    }
-
-    .modal-body-scroll {
-      overflow-y: auto;
-      flex-grow: 1;
-    }
-
-    .cart-items-container {
-      padding: 10px 20px;
-      background-color: var(--blanco);
-    }
-
-    .cart-item-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 14px 0;
-      border-bottom: 1px solid #ECEAE3;
-    }
-
-    .cart-item-row:last-child {
-      border-bottom: none;
-    }
-
-    .cart-item-img {
-      width: 56px;
-      height: 56px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 1px solid #EAE6DC;
-      flex-shrink: 0;
-    }
-
-    .cart-item-details {
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-
-    .cart-item-name {
-      font-weight: 800;
-      font-size: 0.95rem;
-      color: var(--gris-texto);
-      margin-bottom: 2px;
-    }
-
-    .cart-item-subtext {
-      font-size: 0.82rem;
-      color: var(--magenta-mocha);
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .cart-item-qty-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .btn-circle-qty {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1px solid #C8C4B8;
-      background-color: var(--blanco);
-      color: var(--gris-texto);
-      font-weight: 800;
-      font-size: 0.9rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .cart-qty-num {
-      font-weight: 800;
-      font-size: 0.95rem;
-    }
-
-    .btn-quitar-item {
-      background: none;
-      border: none;
-      color: var(--rojo-eliminar);
-      font-size: 1.25rem;
-      cursor: pointer;
-      margin-left: auto;
-      align-self: center;
-      padding: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .cart-form-section {
-      background-color: #FFFDF5;
-      border-top: 1px solid #F0EBDC;
-      padding: 20px 20px 25px;
-    }
-
-    .cart-summary-box {
-      background-color: var(--blanco);
-      border: 1px solid #E2DED5;
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-    }
-
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.9rem;
-      color: #666666;
-      margin-bottom: 6px;
-    }
-
-    .summary-row.total-row {
-      border-top: 1px dashed #E2DED5;
-      padding-top: 8px;
-      margin-top: 8px;
-      margin-bottom: 0;
-      font-size: 1.1rem;
-      font-weight: 900;
-      color: var(--gris-texto);
-    }
-
-    .summary-total-price {
-      color: var(--magenta-mocha);
-      font-size: 1.3rem;
-      font-weight: 900;
-    }
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: #666666;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin-bottom: 6px;
-    }
-
-    .form-input {
-      width: 100%;
-      background-color: var(--blanco);
-      border: 1px solid #E2DED3;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.9rem;
-      outline: none;
-      color: var(--gris-texto);
-    }
-
-    .btn-submit-whatsapp {
-      width: 100%;
-      background-color: var(--whatsapp-green);
-      color: var(--blanco);
-      border: none;
-      padding: 14px;
-      border-radius: 25px;
-      font-weight: 800;
-      font-size: 1rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
-    }
-
-    .whatsapp-icon-svg {
-      width: 22px;
-      height: 22px;
-      fill: currentColor;
-    }
-
-    .empty-cart-msg {
-      text-align: center;
-      color: #888888;
-      padding: 40px 20px;
-      font-weight: 600;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mocha | Black Friday - Catálogo de Medias</title>
+<style>
+:root{--azul:#0066CC;--oro:#FFD600;--magenta:#E5007D;--negro:#0b0b0f;--negro2:#17171e;--crema:#F7F5F0;--texto:#333;--gris:#888;--blanco:#fff;--wa:#25D366;--rojo:#FF3B30}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body{background:var(--negro);color:var(--blanco);padding-bottom:90px}
+
+/* Cinta superior */
+.ticker{background:var(--oro);color:#000;overflow:hidden;white-space:nowrap;font-weight:900;font-size:.78rem;letter-spacing:1px;padding:7px 0}
+.ticker-track{display:inline-block;padding-left:100%;animation:marquee 22s linear infinite}
+@keyframes marquee{to{transform:translateX(-100%)}}
+
+header{background:#000;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;border-bottom:2px solid var(--oro);box-shadow:0 2px 14px rgba(255,214,0,.25)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{height:40px;width:40px;border-radius:8px;object-fit:cover}
+.brand h1{font-size:1.1rem;font-weight:800;line-height:1}
+.brand span{font-size:.62rem;letter-spacing:1.5px;color:var(--oro);text-transform:uppercase;font-weight:800}
+.actions{display:flex;align-items:center;gap:8px}
+.bcv{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);font-size:.7rem;font-weight:800;padding:6px 10px;border-radius:20px}
+.btn-pedido{background:var(--oro);color:#000;border:none;padding:8px 14px;border-radius:22px;font-weight:800;font-size:.85rem;cursor:pointer;display:flex;align-items:center;gap:6px}
+.btn-pedido:active{transform:scale(.95)}
+.badge-count{background:var(--magenta);color:#fff;font-size:.72rem;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+
+/* Hero Black Friday */
+.hero{background:radial-gradient(circle at 80% 0%,rgba(229,0,125,.35),transparent 55%),radial-gradient(circle at 0% 100%,rgba(255,214,0,.2),transparent 50%),#000;padding:26px 20px;text-align:center;position:relative;overflow:hidden}
+.hero-tag{display:inline-block;background:var(--magenta);color:#fff;font-weight:900;font-size:.72rem;letter-spacing:2px;padding:5px 14px;border-radius:20px;margin-bottom:10px}
+.hero h2{font-size:2.5rem;font-weight:900;line-height:1;letter-spacing:-1px}
+.hero h2 .bf{color:var(--oro);display:block;font-size:3.1rem;text-shadow:0 0 24px rgba(255,214,0,.45)}
+.hero-sub{margin:12px auto 16px;font-size:1rem;font-weight:700;max-width:420px}
+.hero-sub b{background:var(--oro);color:#000;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.countdown{display:flex;justify-content:center;gap:8px;margin-bottom:6px}
+.cd-box{background:var(--negro2);border:1px solid rgba(255,214,0,.5);border-radius:12px;min-width:58px;padding:8px 6px}
+.cd-box strong{display:block;font-size:1.5rem;font-weight:900;color:var(--oro);font-variant-numeric:tabular-nums}
+.cd-box small{font-size:.58rem;letter-spacing:1px;text-transform:uppercase;opacity:.75}
+.cd-label{font-size:.75rem;opacity:.8;font-weight:700;margin-bottom:14px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.step{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:6px 12px;font-size:.78rem;font-weight:600;display:inline-flex;align-items:center;gap:7px}
+.step i{background:var(--oro);color:#000;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:900;font-style:normal}
+
+.main{max-width:900px;margin:0 auto;padding:16px 16px 0}
+
+/* Banner nueva mercancía */
+.nuevo-banner{display:flex;align-items:center;gap:12px;background:linear-gradient(100deg,var(--magenta),#ff5aa8);border-radius:16px;padding:14px 16px;margin-bottom:16px;box-shadow:0 6px 18px rgba(229,0,125,.35)}
+.nuevo-banner .emoji{font-size:2rem;animation:bounce 1.4s ease-in-out infinite}
+@keyframes bounce{50%{transform:translateY(-5px) rotate(-8deg)}}
+.nuevo-banner h3{font-size:1rem;font-weight:900}
+.nuevo-banner p{font-size:.8rem;opacity:.95}
+.nuevo-banner .go{margin-left:auto;background:#000;color:var(--oro);font-weight:900;font-size:.78rem;padding:8px 12px;border-radius:18px;white-space:nowrap}
+
+.search{position:relative;margin-bottom:14px}
+.search input{width:100%;padding:13px 18px 13px 44px;border-radius:25px;border:1px solid #333;background:var(--negro2);color:#fff;font-size:.95rem;outline:none}
+.search input:focus{border-color:var(--oro)}
+.search span{position:absolute;left:16px;top:50%;transform:translateY(-50%)}
+
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{background:var(--negro2);color:#fff;border:1px solid #333;padding:8px 18px;border-radius:20px;font-weight:700;font-size:.86rem;cursor:pointer;white-space:nowrap}
+.cat.active{background:var(--oro);color:#000;border-color:var(--oro)}
+.count{color:#aaa;font-size:.88rem;font-weight:600;margin-bottom:14px}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr);gap:18px}}
+.card{background:var(--blanco);color:var(--texto);border-radius:18px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.4);display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.img-wrap{width:100%;height:190px;background:#F0ECE1;position:relative}
+.img-wrap img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:8px;font-size:.68rem;font-weight:900;padding:4px 8px;border-radius:12px;letter-spacing:.4px}
+.tag.off{left:8px;background:#000;color:var(--oro)}
+.tag.new{right:8px;background:var(--magenta);color:#fff}
+.c-body{padding:12px;display:flex;flex-direction:column;flex-grow:1;justify-content:space-between}
+.c-title{font-size:.9rem;font-weight:700;margin-bottom:4px;line-height:1.25}
+.price-row{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.old{color:var(--gris);text-decoration:line-through;font-size:.88rem;font-weight:700}
+.new-p{font-size:1.15rem;font-weight:900;color:var(--magenta)}
+.btn-add{width:100%;background:#000;color:var(--oro);border:none;padding:9px 0;border-radius:20px;font-weight:800;font-size:.85rem;cursor:pointer}
+.btn-add:active{transform:scale(.97)}
+.qty{display:flex;align-items:center;justify-content:space-between;background:#F2EFE9;border-radius:20px;padding:3px}
+.qty button{width:30px;height:30px;border-radius:50%;border:none;background:#fff;font-weight:900;font-size:1rem;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.qty span{font-weight:800;font-size:.9rem}
+
+.float-bar{position:fixed;bottom:20px;left:0;right:0;display:flex;justify-content:center;z-index:99;pointer-events:none;padding:0 16px}
+.btn-float{pointer-events:auto;background:var(--oro);color:#000;border:none;padding:12px 24px;border-radius:30px;font-weight:900;font-size:.95rem;box-shadow:0 6px 22px rgba(255,214,0,.45);cursor:pointer}
+
+/* Modal */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:flex-end;justify-content:center;z-index:1000;backdrop-filter:blur(2px)}
+.overlay.active{display:flex}
+.modal{background:#fff;color:var(--texto);width:100%;max-width:600px;border-radius:24px 24px 0 0;overflow:hidden;max-height:90vh;display:flex;flex-direction:column;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(100%)}}
+.m-head{background:#000;color:var(--oro);padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.m-head h2{font-size:1.2rem;font-weight:800}
+.m-close{background:rgba(255,255,255,.2);color:#fff;border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-weight:700}
+.m-scroll{overflow-y:auto;flex-grow:1}
+.items{padding:10px 20px}
+.row{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #ECEAE3}
+.row:last-child{border-bottom:none}
+.row img{width:56px;height:56px;border-radius:10px;object-fit:cover;border:1px solid #EAE6DC;flex-shrink:0}
+.row-d{display:flex;flex-direction:column;flex-grow:1}
+.row-n{font-weight:800;font-size:.92rem;margin-bottom:2px}
+.row-s{font-size:.8rem;color:var(--magenta);font-weight:700;margin-bottom:8px}
+.row-s s{color:var(--gris);font-weight:600}
+.row-q{display:flex;align-items:center;gap:12px}
+.row-q button{width:28px;height:28px;border-radius:50%;border:1px solid #C8C4B8;background:#fff;font-weight:800;cursor:pointer}
+.del{background:none;border:none;color:var(--rojo);font-size:1.2rem;cursor:pointer;margin-left:auto;padding:6px}
+.form{background:#FFFDF5;border-top:1px solid #F0EBDC;padding:20px 20px 25px}
+.sum{background:#fff;border:1px solid #E2DED5;border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.sum-r{display:flex;justify-content:space-between;font-size:.9rem;color:#666;margin-bottom:6px}
+.sum-r.save{color:#0a8f3c;font-weight:800}
+.sum-r.total{border-top:1px dashed #E2DED5;padding-top:8px;margin-top:8px;margin-bottom:0;font-size:1.1rem;font-weight:900;color:var(--texto)}
+.sum-r.total b{color:var(--magenta);font-size:1.3rem}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:.72rem;font-weight:800;color:#666;text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
+.fg input{width:100%;border:1px solid #E2DED3;border-radius:12px;padding:12px 14px;font-size:.9rem;outline:none}
+.btn-wa{width:100%;background:var(--wa);color:#fff;border:none;padding:14px;border-radius:25px;font-weight:800;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 14px rgba(37,211,102,.35)}
+.empty{text-align:center;color:#888;padding:40px 20px;font-weight:600}
+footer{text-align:center;color:#777;font-size:.78rem;padding:24px 16px 0}
+</style>
 </head>
 <body>
 
-  <!-- HEADER -->
-  <header>
-    <div class="brand-container">
-      <img src="logo.jpg" alt="Mocha Logo" class="brand-logo-img">
-      <div class="brand-text">
-        <h1>Mocha</h1>
-        <span>CATÁLOGO</span>
-      </div>
-    </div>
+<div class="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
 
-    <div class="header-actions">
-      <div class="bcv-badge">💶 BCV Euro</div>
-      <button class="btn-mi-pedido" onclick="openCartModal()">
-        🛒 Mi pedido
-        <span class="badge-cart-count" id="cartCountBadge">0</span>
-      </button>
-    </div>
-  </header>
-
-  <!-- HERO BANNER -->
-  <section class="hero-banner">
-    <h2 class="hero-title">
-      Arma tu pedido
-      <span>en un minuto</span>
-    </h2>
-
-    <div class="steps-container">
-      <div class="step-pill">
-        <span class="step-num">1</span>
-        <span>Busca tu diseño</span>
-      </div>
-      <div class="step-pill">
-        <span class="step-num">2</span>
-        <span>Agrega al pedido</span>
-      </div>
-      <div class="step-pill">
-        <span class="step-num">3</span>
-        <span>Envía por WhatsApp</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTENIDO PRINCIPAL -->
-  <main class="main-container">
-
-    <!-- BUSCADOR -->
-    <div class="search-wrapper">
-      <span class="search-icon">🔍</span>
-      <input type="text" id="searchInput" class="search-input" placeholder="Buscar por personaje o diseño...">
-    </div>
-
-    <!-- CATEGORÍAS -->
-    <div class="categories-bar">
-      <button class="cat-btn active" onclick="filtrarCategoria('Todo')">Todo</button>
-      <button class="cat-btn" onclick="filtrarCategoria('Largas')">Largas</button>
-      <button class="cat-btn" onclick="filtrarCategoria('Medianas')">Medianas</button>
-      <button class="cat-btn" onclick="filtrarCategoria('Cortas')">Cortas</button>
-      <button class="cat-btn" onclick="filtrarCategoria('Especiales')">Especiales</button>
-    </div>
-
-    <!-- CONTADOR DE PRODUCTOS -->
-    <div class="model-count" id="modelCount">Cargando modelos...</div>
-
-    <!-- GRID PRODUCTOS -->
-    <div class="products-grid" id="productsGrid"></div>
-
-  </main>
-
-  <!-- BOTÓN FLOTANTE INFERIOR -->
-  <div class="floating-cart-bar" id="floatingCartBar" style="display: none;">
-    <button class="btn-view-order" onclick="openCartModal()">
-      Ver mi pedido (<span id="floatingCount">0</span>) 🛒
-    </button>
+<header>
+  <div class="brand">
+    <img src="logo.jpg" alt="Mocha Logo">
+    <div><h1>Mocha</h1><span>Black Friday</span></div>
   </div>
+  <div class="actions">
+    <div class="bcv">💶 BCV Euro</div>
+    <button class="btn-pedido" onclick="openCart()">🛒 Mi pedido <span class="badge-count" id="cartBadge">0</span></button>
+  </div>
+</header>
 
-  <!-- MODAL CARRITO -->
-  <div class="modal-overlay" id="cartModal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2>Mi pedido</h2>
-        <button class="close-modal-btn" onclick="closeCartModal()">✕</button>
-      </div>
+<section class="hero">
+  <div class="hero-tag">🔥 OFERTA POR TIEMPO LIMITADO</div>
+  <h2>Mocha <span class="bf">BLACK FRIDAY</span></h2>
+  <p class="hero-sub">¡<b>Aprovecha los descuentos</b> en todas nuestras medias!</p>
+  <div class="countdown" id="countdown">
+    <div class="cd-box"><strong id="cdD">00</strong><small>Días</small></div>
+    <div class="cd-box"><strong id="cdH">00</strong><small>Horas</small></div>
+    <div class="cd-box"><strong id="cdM">00</strong><small>Min</small></div>
+    <div class="cd-box"><strong id="cdS">00</strong><small>Seg</small></div>
+  </div>
+  <div class="cd-label" id="cdLabel">⏳ Las rebajas duran 1 semana, ¡aprovecha antes de que se acaben!</div>
+  <div class="steps">
+    <div class="step"><i>1</i>Busca tu diseño</div>
+    <div class="step"><i>2</i>Agrega al pedido</div>
+    <div class="step"><i>3</i>Envía por WhatsApp</div>
+  </div>
+</section>
 
-      <div class="modal-body-scroll" id="modalCartContent"></div>
+<main class="main">
+  <div class="nuevo-banner">
+    <div class="emoji">🆕</div>
+    <div>
+      <h3>¡Llegó mercancía nueva!</h3>
+      <p>Stitch, Hello Kitty, Sanrio, Pokémon, Peluditas y mucho más.</p>
     </div>
   </div>
 
-  <script>
-    const productos = [
-      { id: 1, nombre: "Stitch Rayas (Gris / Azul)", categoria: "Largas", imagen: "media_1.jpeg" },
-      { id: 2, nombre: "Harry Potter Casas (Negro)", categoria: "Largas", imagen: "media_2.jpeg" },
-      { id: 3, nombre: "Shaggy y Flores (Azul Oscuro)", categoria: "Medianas", imagen: "media_3.jpeg" },
-      { id: 4, nombre: "Stitch Trouble Maker (Gris)", categoria: "Largas", imagen: "media_4.jpeg" },
-      { id: 5, nombre: "Tomates \"M\" (Rojo / Verde)", categoria: "Largas", imagen: "media_5.jpeg" },
-      { id: 6, nombre: "Mickey Mouse \"Good Vibes Only\" (Gris)", categoria: "Cortas", imagen: "media_6.jpeg" },
-      { id: 7, nombre: "Stitch Garras (Azul)", categoria: "Largas", imagen: "media_7.jpeg" },
-      { id: 8, nombre: "Hello Kitty Silueta (Gris)", categoria: "Cortas", imagen: "media_8.jpeg" },
-      { id: 9, nombre: "Jurassic Park \"Life Finds A Way\" (Verde Oliva)", categoria: "Largas", imagen: "media_9.jpeg" },
-      { id: 11, nombre: "Jurassic Park \"Hold Onto Your Butts\" (Rojo)", categoria: "Largas", imagen: "media_11.jpeg" },
-      { id: 12, nombre: "Angel / Stitch Rosa (Gris)", categoria: "Medianas", imagen: "media_12.jpeg" },
-      { id: 13, nombre: "Ositos Cariñositos \"Let's Talk About It\" (Gris)", categoria: "Cortas", imagen: "media_13.jpeg" },
-      { id: 14, nombre: "Stitch 626 (Morado)", categoria: "Largas", imagen: "media_14.jpeg" },
-      { id: 15, nombre: "Hello Kitty Lazo Rojo (Blanca)", categoria: "Cortas", imagen: "media_15.jpeg" },
-      { id: 16, nombre: "Woodstock \"Relax\" Tobillera (Amarillo)", categoria: "Cortas", imagen: "media_16.jpeg" },
-      { id: 17, nombre: "Gary el Caracol (Gris)", categoria: "Cortas", imagen: "media_17.jpeg" },
-      { id: 18, nombre: "Siluetas Mickey Mouse (Gris)", categoria: "Medianas", imagen: "media_18.jpeg" },
-      { id: 19, nombre: "Mickey Mouse Rayas (Blanco / Negro)", categoria: "Cortas", imagen: "media_19.jpeg" },
-      { id: 20, nombre: "Harry Potter Escudos (Gris / Azul)", categoria: "Largas", imagen: "media_20.jpeg" },
-      { id: 21, nombre: "My Melody Arcoíris (Rosado)", categoria: "Cortas", imagen: "media_21.jpeg" },
-      { id: 22, nombre: "Patricio Estrella (Gris)", categoria: "Cortas", imagen: "media_22.jpeg" },
-      { id: 23, nombre: "Hogwarts \"H\" (Gris / Amarillo)", categoria: "Largas", imagen: "media_23.jpeg" },
-      { id: 24, nombre: "Stitch Caritas (Rojo)", categoria: "Largas", imagen: "media_24.jpeg" },
-      { id: 25, nombre: "El Guasón / The Joker (Negro)", categoria: "Largas", imagen: "media_25.jpeg" },
-      { id: 26, nombre: "Pingu (Azul)", categoria: "Largas", imagen: "media_26.jpeg" },
-      { id: 27, nombre: "Osito \"No Coffee No Talky\" (Azul / Negro)", categoria: "Cortas", imagen: "media_27.jpeg" },
-      { id: 28, nombre: "Batman (Gris)", categoria: "Largas", imagen: "media_28.jpeg" },
-      { id: 29, nombre: "Stitch De Pie (Beige)", categoria: "Cortas", imagen: "media_29.jpeg" },
-      { id: 30, nombre: "Jurassic Park Huellas (Gris)", categoria: "Largas", imagen: "media_30.jpeg" },
-      { id: 31, nombre: "Yoshi (Gris / Rojo)", categoria: "Largas", imagen: "media_31.jpeg" },
-      { id: 32, nombre: "Milhouse / Los Simpson (Azul / Amarillo)", categoria: "Largas", imagen: "media_32.jpeg" },
-      { id: 33, nombre: "\"Dare To Be Square\" (Negro)", categoria: "Cortas", imagen: "media_33.jpeg" },
-      { id: 34, nombre: "Ravenclaw / Harry Potter (Azul)", categoria: "Largas", imagen: "media_34.jpeg" },
-      { id: 35, nombre: "Bob Esponja y Medusas (Azul)", categoria: "Cortas", imagen: "media_35.jpeg" },
-      { id: 36, nombre: "Pingüino Rayas Multicolores (Multicolor)", categoria: "Cortas", imagen: "media_36.jpeg" },
-      { id: 37, nombre: "Winnie the Pooh Rayas (Azul)", categoria: "Cortas", imagen: "media_37.jpeg" },
-      { id: 38, nombre: "Harry Potter Libros (Blanco)", categoria: "Cortas", imagen: "media_38.jpeg" },
-      { id: 39, nombre: "Jurassic Park Huellas y Logo (Negro / Rojo)", categoria: "Largas", imagen: "media_39.jpeg" },
-      { id: 40, nombre: "Hogwarts Rayas (Azul / Gris)", categoria: "Largas", imagen: "media_40.jpeg" },
-      { id: 41, nombre: "Hello Kitty (Verde Menta)", categoria: "Cortas", imagen: "media_41.jpeg" },
-      { id: 42, nombre: "Jurassic Park Logo (Gris / Negro)", categoria: "Largas", imagen: "media_42.jpeg" },
-      { id: 43, nombre: "Scarface Texto (Negro / Rojo)", categoria: "Largas", imagen: "media_43.jpeg" },
-      { id: 44, nombre: "Ghostface / Scream (Vinotinto)", categoria: "Largas", imagen: "media_44.jpeg" },
-      { id: 46, nombre: "Dinosaurio T-Rex (Beige)", categoria: "Largas", imagen: "media_46.jpeg" },
-      { id: 47, nombre: "Stitch \"Just Chill\" (Gris)", categoria: "Cortas", imagen: "media_47.jpeg" },
-      { id: 49, nombre: "Lazo Coquette (Verde Menta)", categoria: "Cortas", imagen: "media_49.jpeg" },
-      { id: 50, nombre: "Winnie the Pooh (Rojo / Amarillo)", categoria: "Cortas", imagen: "media_50.jpeg" },
-      { id: 51, nombre: "Jurassic Park Logo (Negro)", categoria: "Largas", imagen: "media_51.jpeg" },
-      { id: 52, nombre: "Minnie Mouse Lazos y Siluetas (Azul Oscuro)", categoria: "Medianas", imagen: "media_52.jpeg" },
-      { id: 53, nombre: "Hot Wheels Thrillseeker (Azul / Amarillo)", categoria: "Largas", imagen: "media_53.jpeg" },
-      { id: 54, nombre: "Hot Wheels Epic! (Amarillo)", categoria: "Largas", imagen: "media_54.jpeg" },
-      { id: 55, nombre: "Scooby-Doo Máquina del Misterio (Blanco)", categoria: "Medianas", imagen: "media_55.jpeg" },
-      { id: 56, nombre: "Correcaminos y Coyote (Multicolor)", categoria: "Largas", imagen: "media_56.jpeg" },
-      { id: 57, nombre: "Don Cangrejo (Azul)", categoria: "Cortas", imagen: "media_57.jpeg" },
-      { id: 58, nombre: "Ned Flanders / Los Simpson (Verde / Marrón)", categoria: "Largas", imagen: "media_58.jpeg" },
-      { id: 59, nombre: "Mario Bros (Rojo)", categoria: "Largas", imagen: "media_59.jpeg" },
-      { id: 61, nombre: "Hot Wheels Faster (Azul / Negro)", categoria: "Largas", imagen: "media_61.jpeg" },
-      { id: 62, nombre: "Freddy Krueger (Negro / Rojo)", categoria: "Largas", imagen: "media_62.jpeg" },
-      { id: 63, nombre: "Garfield / Flor (Naranja)", categoria: "Cortas", imagen: "media_63.jpeg" },
-      { id: 64, nombre: "Bob Esponja Espalda (Negro / Amarillo)", categoria: "Largas", imagen: "media_64.jpeg" },
-      { id: 65, nombre: "Bob Esponja Hipster (Gris)", categoria: "Largas", imagen: "media_65.jpeg" },
-      { id: 66, nombre: "Minions \"Only Here For The Food\" (Rojo)", categoria: "Cortas", imagen: "media_66.jpeg" },
-      { id: 67, nombre: "Odie / Garfield (Verde / Amarillo)", categoria: "Largas", imagen: "media_67.jpeg" },
-      { id: 68, nombre: "Harry Potter Varitas (Vinotinto)", categoria: "Cortas", imagen: "media_68.jpeg" },
-      { id: 69, nombre: "Scarface Bad Guy (Negro)", categoria: "Largas", imagen: "media_69.jpeg" },
-      { id: 70, nombre: "Stitch Patrón Caritas (Rojo)", categoria: "Cortas", imagen: "media_70.jpeg" },
-      { id: 71, nombre: "Scooby-Doo Arcoíris (Blanco)", categoria: "Medianas", imagen: "media_71.jpeg" },
-      { id: 72, nombre: "Badtz-Maru (Blanco)", categoria: "Cortas", imagen: "media_72.jpeg" },
-      { id: 73, nombre: "Snoopy & Woodstock \"Peanuts\" (Azul)", categoria: "Cortas", imagen: "media_73.jpeg" },
-      { id: 74, nombre: "Superman (Azul)", categoria: "Largas", imagen: "media_74.jpeg" },
-      { id: 75, nombre: "DC Comics Logos (Negro)", categoria: "Largas", imagen: "media_75.jpeg" },
-      { id: 76, nombre: "Tigger (Gris / Naranja)", categoria: "Cortas", imagen: "media_76.jpeg" },
-      { id: 77, nombre: "Squanchy Rick and Morty", categoria: "Largas", imagen: "media_77.jpeg" },
-      { id: 78, nombre: "Odie (Rojo)", categoria: "Largas", imagen: "media_78.jpeg" },
-      { id: 79, nombre: "Jujutsu High Logo", categoria: "Largas", imagen: "media_79.jpeg" },
-      { id: 80, nombre: "Viernes 13 Mascara (Blanco)", categoria: "Largas", imagen: "media_80.jpeg" },
-      { id: 81, nombre: "Minions Hamburguesas (Rojo)", categoria: "Cortas", imagen: "media_81.jpeg" },
-      { id: 82, nombre: "Vegeta Dragon Ball Z", categoria: "Medianas", imagen: "media_82.jpeg" },
-      { id: 83, nombre: "Hello Kitty Rayas Rojas (Gris Oscuro)", categoria: "Medianas", imagen: "media_83.jpeg" },
-      { id: 84, nombre: "Donas / Patrón (Azul)", categoria: "Cortas", imagen: "media_84.jpeg" },
-      { id: 85, nombre: "Snoopy \"Beach Bum\" Tobillera (Lila)", categoria: "Cortas", imagen: "media_85.jpeg" },
-      { id: 86, nombre: "Capitán América & Superman", categoria: "Largas", imagen: "media_86.jpeg" },
-      { id: 87, nombre: "Spiderman 2099 Blanco", categoria: "Largas", imagen: "media_87.jpeg" },
-      { id: 88, nombre: "Superman (Verde)", categoria: "Largas", imagen: "media_88.jpeg" },
-      { id: 89, nombre: "Ositos \"Omelette That Slide\" (Negro)", categoria: "Cortas", imagen: "media_89.jpeg" },
-      { id: 90, nombre: "Dumbo (Azul Oscuro)", categoria: "Cortas", imagen: "media_90.jpeg" },
-      { id: 91, nombre: "Superman Cinturón (Azul)", categoria: "Largas", imagen: "media_91.jpeg" },
-      { id: 92, nombre: "Gary el Caracol y Cangreburgers (Celeste)", categoria: "Medianas", imagen: "media_92.jpeg" },
-      { id: 93, nombre: "Scarface Caras (Gris)", categoria: "Largas", imagen: "media_93.jpeg" },
-      { id: 94, nombre: "My Melody (Fucsia)", categoria: "Cortas", imagen: "media_94.jpeg" },
-      { id: 95, nombre: "Harry Potter Lentes y Rayos (Vinotinto)", categoria: "Cortas", imagen: "media_95.jpeg" },
-      { id: 96, nombre: "Pac-Man Patrón (Celeste)", categoria: "Largas", imagen: "media_96.jpeg" },
-      { id: 97, nombre: "Waddle Dee / Kirby (Amarillo / Negro)", categoria: "Largas", imagen: "media_97.jpeg" },
-      { id: 98, nombre: "Harry Potter Cartas Hogwarts (Negro)", categoria: "Cortas", imagen: "media_98.jpeg" },
-      { id: 99, nombre: "Sorry (Negro)", categoria: "Largas", imagen: "media_99.jpeg" },
-      { id: 100, nombre: "Snoopy Good Grief (Azul / Rojo)", categoria: "Largas", imagen: "media_100.jpeg" },
-      { id: 101, nombre: "Caras Sonrientes (Blanco / Rojo)", categoria: "Largas", imagen: "media_101.jpeg" },
-      { id: 102, nombre: "Pokemon Battle (Gris)", categoria: "Largas", imagen: "media_102.jpeg" },
-      { id: 103, nombre: "Keroppi Ranita (Blanco / Verde)", categoria: "Cortas", imagen: "media_103.jpeg" },
-      { id: 104, nombre: "Scooby-Doo Máquina del Misterio (Verde Menta)", categoria: "Medianas", imagen: "media_104.jpeg" },
-      { id: 105, nombre: "Twister (Gris)", categoria: "Largas", imagen: "media_105.jpeg" },
-      { id: 106, nombre: "Yahtzee Dados (Rojo)", categoria: "Largas", imagen: "media_106.jpeg" },
-      { id: 107, nombre: "Personajes Anime (Negro)", categoria: "Largas", imagen: "media_107.jpeg" },
-      { id: 108, nombre: "Pac-Man Fantasmas (Negro)", categoria: "Largas", imagen: "media_108.jpeg" },
-      { id: 109, nombre: "Hungry Hungry Hippos (Gris)", categoria: "Largas", imagen: "media_109.jpeg" },
-      { id: 110, nombre: "Harry Potter Escobas (Beige)", categoria: "Cortas", imagen: "media_110.jpeg" },
-      { id: 111, nombre: "Charlie Brown (Amarillo / Negro)", categoria: "Largas", imagen: "media_111.jpeg" },
-      { id: 112, nombre: "Hello Kitty Rayas Verdes (Gris)", categoria: "Medianas", imagen: "media_112.jpeg" },
-      { id: 113, nombre: "Cheesy Poofs / South Park (Verde / Amarillo)", categoria: "Largas", imagen: "media_113.jpeg" },
-      { id: 115, nombre: "Bob Esponja (Naranja / Coral)", categoria: "Cortas", imagen: "media_115.jpeg" },
-      { id: 116, nombre: "Gato Negro (Verde Menta)", categoria: "Cortas", imagen: "media_116.jpeg" },
-      { id: 117, nombre: "Hufflepuff / Harry Potter (Amarillo / Negro)", categoria: "Largas", imagen: "media_117.jpeg" },
-      { id: 118, nombre: "King Dedede / Kirby (Azul / Amarillo)", categoria: "Largas", imagen: "media_118.jpeg" },
-      { id: 119, nombre: "Scooby-Doo (Blanco)", categoria: "Medianas", imagen: "media_119.jpeg" },
-      { id: 120, nombre: "Shrek (Verde)", categoria: "Largas", imagen: "media_120.jpeg" },
-      { id: 121, nombre: "Flores y Hojas (Rojo / Verde)", categoria: "Largas", imagen: "media_121.jpeg" },
-      { id: 122, nombre: "Volver al Futuro (Negro)", categoria: "Largas", imagen: "media_122.jpeg" },
-      { id: 124, nombre: "Calamardo Rayas (Fucsia)", categoria: "Medianas", imagen: "media_124.jpeg" },
-      { id: 125, nombre: "Meowth / Pokémon (Naranja / Amarillo)", categoria: "Largas", imagen: "media_125.jpeg" },
-      { id: 126, nombre: "Badtz-Maru (Gris)", categoria: "Largas", imagen: "media_126.jpeg" },
-      { id: 127, nombre: "Rayos Rojos (Gris)", categoria: "Cortas", imagen: "media_127.jpeg" },
-      { id: 128, nombre: "Bob Esponja Cara (Marrón / Mostaza)", categoria: "Cortas", imagen: "media_128.jpeg" },
-      { id: 129, nombre: "Gato Negro Tobillera (Amarillo)", categoria: "Cortas", imagen: "media_129.jpeg" },
-      { id: 130, nombre: "Jurassic Park Logo (Verde Oliva)", categoria: "Largas", imagen: "media_130.jpeg" },
-      { id: 131, nombre: "Volver al Futuro Condensador de Flujo (Negro)", categoria: "Largas", imagen: "media_131.jpeg" },
-      { id: 132, nombre: "El Gato con Botas (Naranja)", categoria: "Largas", imagen: "media_132.jpeg" },
-      { id: 133, nombre: "Super Mario Estrellas (Rosado)", categoria: "Largas", imagen: "media_133.jpeg" },
-      { id: 134, nombre: "Super Mario Champiñón Cuadros (Rojo / Blanco)", categoria: "Largas", imagen: "media_134.jpeg" },
-      { id: 135, nombre: "Super Mario Bloques \"?\" (Azul)", categoria: "Largas", imagen: "media_135.jpeg" },
-      { id: 136, nombre: "Super Mario Yoshi Cuadros (Verde / Naranja)", categoria: "Largas", imagen: "media_136.jpeg" },
-      { id: 137, nombre: "Super Mario Cara Cuadros (Azul / Rojo)", categoria: "Largas", imagen: "media_137.jpeg" },
-      { id: 138, nombre: "Rick y Morty Caras Lineal (Negro)", categoria: "Largas", imagen: "media_138.jpeg" },
-      { id: 139, nombre: "Rick y Morty Franjas (Azul Marino)", categoria: "Largas", imagen: "media_139.jpeg" },
-      { id: 140, nombre: "Rick y Morty Cara Morty (Celeste)", categoria: "Largas", imagen: "media_140.jpeg" },
-      { id: 141, nombre: "South Park Cartman \"I So Seriously\" (Blanco)", categoria: "Largas", imagen: "media_141.jpeg" },
-      { id: 142, nombre: "South Park Kenny \"MRRPH\" (Naranja)", categoria: "Largas", imagen: "media_142.jpeg" },
-      { id: 143, nombre: "South Park Cheesy Poofs (Verde)", categoria: "Largas", imagen: "media_143.jpeg" },
-      { id: 144, nombre: "Harry Potter Animales Hogwarts (Amarillo / Dorado)", categoria: "Largas", imagen: "media_144.jpeg" },
-      { id: 145, nombre: "Harry Potter Lentes y Cicatriz (Gris / Rojo)", categoria: "Largas", imagen: "media_145.jpeg" },
-      { id: 146, nombre: "Harry Potter Escudo Hogwarts (Vino Tinto)", categoria: "Largas", imagen: "media_146.jpeg" },
-      { id: 147, nombre: "Snoopy Woodstock Franjas (Rojo / Azul)", categoria: "Largas", imagen: "media_147.jpeg" },
-      { id: 148, nombre: "Snoopy Patrón de Caras (Gris Jaspeado)", categoria: "Largas", imagen: "media_148.jpeg" },
-      { id: 149, nombre: "Snoopy Peanuts (Azul Marino)", categoria: "Largas", imagen: "media_149.jpeg" },
-      { id: 150, nombre: "Hello Kitty Franja Negra (Gris)", categoria: "Largas", imagen: "media_150.jpeg" },
-      { id: 151, nombre: "Hello Kitty Patrón de Caras (Rojo)", categoria: "Largas", imagen: "media_151.jpeg" },
-      { id: 152, nombre: "Hello Kitty Texto (Azul Oscuro)", categoria: "Largas", imagen: "media_152.jpeg" },
-      { id: 153, nombre: "Super Mario Cara Franjas (Blanco / Rojo)", categoria: "Largas", imagen: "media_153.jpeg" },
-      { id: 154, nombre: "Super Mario Mushroom Kingdom (Azul)", categoria: "Largas", imagen: "media_154.jpeg" },
-      { id: 155, nombre: "Super Mario Boo Fantasma Cuadros (Gris / Rosado)", categoria: "Largas", imagen: "media_155.jpeg" },
-      { id: 156, nombre: "Bob Esponja Patricio Estrella (Gris)", categoria: "Largas", imagen: "media_156.jpeg" },
-      { id: 157, nombre: "Bob Esponja Personajes Doodles (Blanco)", categoria: "Largas", imagen: "media_157.jpeg" },
-      { id: 158, nombre: "Bob Esponja Cara y Texto (Azul)", categoria: "Largas", imagen: "media_158.jpeg" },
-      { id: 159, nombre: "Scream Ghostface Franjas (Negro / Rojo)", categoria: "Largas", imagen: "media_159.jpeg" },
-      { id: 160, nombre: "Scream Ghostface Franjas (Gris / Blanco)", categoria: "Largas", imagen: "media_160.jpeg" },
-      { id: 161, nombre: "Scream Ghostface \"What's Your Favorite Scary Movie?\" (Gris)", categoria: "Largas", imagen: "media_161.jpeg" },
-      { id: 162, nombre: "Viernes 13 Máscara Jason Voorhees (Negro)", categoria: "Largas", imagen: "media_162.jpeg" },
-      { id: 164, nombre: "Viernes 13 \"Jason Lives\" (Gris)", categoria: "Largas", imagen: "media_164.jpeg" },
-      { id: 165, nombre: "Dragon Ball Z Sello Kame (Gris)", categoria: "Largas", imagen: "media_165.jpeg" },
-      { id: 167, nombre: "Dragon Ball Z Kanji Goku (Crema)", categoria: "Largas", imagen: "media_167.jpeg" },
-      { id: 168, nombre: "Looney Tunes Demonio de Tasmania Taz (Marrón)", categoria: "Largas", imagen: "media_168.jpeg" },
-      { id: 169, nombre: "El Grinch Patrón (Verde)", categoria: "Largas", imagen: "media_169.jpeg" },
-      { id: 170, nombre: "Tortugas Ninja Logo (Azul Oscuro)", categoria: "Largas", imagen: "media_170.jpeg" },
-      { id: 171, nombre: "Toy Story Buzz Lightyear (Morado / Verde)", categoria: "Largas", imagen: "media_171.jpeg" },
-      { id: 172, nombre: "Toy Story Marcianito \"Seriously?\" (Gris)", categoria: "Largas", imagen: "media_172.jpeg" },
-      { id: 173, nombre: "Toy Story Marcianitos \"Far Out\" (Verde Neón)", categoria: "Largas", imagen: "media_173.jpeg" },
-      { id: 174, nombre: "Toy Story Pizza Planet (Negro / Rojo)", categoria: "Largas", imagen: "media_174.jpeg" },
-      { id: 175, nombre: "Toy Story Dinosaurio Rex (Gris)", categoria: "Largas", imagen: "media_175.jpeg" },
-      { id: 176, nombre: "Toy Story Traje Woody (Marrón / Amarillo)", categoria: "Largas", imagen: "media_176.jpeg" },
-      { id: 177, nombre: "El Extraño Mundo de Jack \"Jack is Back\" (Gris)", categoria: "Largas", imagen: "media_177.jpeg" },
-      { id: 178, nombre: "El Extraño Mundo de Jack Cara y Franjas (Blanco)", categoria: "Largas", imagen: "media_178.jpeg" },
-      { id: 179, nombre: "El Extraño Mundo de Jack Colina Espiral (Gris Oscuro)", categoria: "Largas", imagen: "media_179.jpeg" },
-      { id: 180, nombre: "Bob Esponja Caras Patrón (Gris)", categoria: "Largas", imagen: "media_180.jpeg" },
-      { id: 181, nombre: "El Extraño Mundo de Jack Perro Zero (Morado / Azul)", categoria: "Largas", imagen: "media_181.jpeg" },
-      { id: 182, nombre: "El Extraño Mundo de Jack Caras Patrón (Negro)", categoria: "Largas", imagen: "media_182.jpeg" },
-      { id: 183, nombre: "South Park Stan Marsh Franjas (Azul / Gris)", categoria: "Largas", imagen: "media_183.jpeg" },
-      { id: 184, nombre: "South Park Eric Cartman Franjas (Rojo / Azul)", categoria: "Largas", imagen: "media_184.jpeg" },
-      { id: 185, nombre: "South Park Kyle Broflovski Franjas (Naranja / Verde)", categoria: "Largas", imagen: "media_185.jpeg" },
-      { id: 186, nombre: "South Park Kenny McCormick Franjas (Naranja / Gris)", categoria: "Largas", imagen: "media_186.jpeg" },
-      { id: 187, nombre: "South Park Butters Stotch Franjas (Turquesa / Verde)", categoria: "Largas", imagen: "media_187.jpeg" },
-      { id: 188, nombre: "South Park Cheesy Poofs (Amarillo Neón)", categoria: "Largas", imagen: "media_188.jpeg" },
-      { id: 189, nombre: "Minecraft Creeper (Verde Menta)", categoria: "Largas", imagen: "media_189.jpeg" },
-      { id: 190, nombre: "Minecraft Personajes Píxel (Negro)", categoria: "Largas", imagen: "media_190.jpeg" },
-      { id: 191, nombre: "Minecraft Zombie Franjas (Azul / Gris)", categoria: "Largas", imagen: "media_191.jpeg" },
-      { id: 192, nombre: "Minecraft \"Build Create Explore\" (Gris)", categoria: "Largas", imagen: "media_192.jpeg" },
-      { id: 193, nombre: "Minecraft Bloques TNT \"Boom\" (Beige)", categoria: "Largas", imagen: "media_193.jpeg" },
-      { id: 194, nombre: "Minecraft Steve Minando (Azul Claro)", categoria: "Largas", imagen: "media_194.jpeg" },
-      { id: 195, nombre: "Pokémon Snorlax Patrón (Verde Grisáceo)", categoria: "Largas", imagen: "media_195.jpeg" },
-      { id: 196, nombre: "Pokémon Jigglypuff (Blanco)", categoria: "Largas", imagen: "media_196.jpeg" },
-      { id: 197, nombre: "Pokémon Pikachu y Rayos (Lila)", categoria: "Largas", imagen: "media_197.jpeg" },
-      { id: 198, nombre: "Pokémon \"Eat Sleep Battle Repeat\" (Gris)", categoria: "Largas", imagen: "media_198.jpeg" },
-      { id: 199, nombre: "Pokémon Gengar Patrón (Lila Grisáceo)", categoria: "Largas", imagen: "media_199.jpeg" },
-      { id: 200, nombre: "Pokémon Pikachu y Katakana (Beige)", categoria: "Largas", imagen: "media_200.jpeg" },
-      { id: 201, nombre: "Jujutsu Kaisen Yuji Itadori (Negro)", categoria: "Largas", imagen: "media_201.jpeg" },
-      { id: 202, nombre: "Bob Esponja Logo \"SpongeBob\" (Azul Marino)", categoria: "Medianas", imagen: "media_202.jpeg" },
-      { id: 203, nombre: "Bob Esponja Flores de Fondo de Bikini (Blanco / Rosado)", categoria: "Medianas", imagen: "media_203.jpeg" },
-      { id: 204, nombre: "Bob Esponja Patricio \"Patrick\" (Crema / Rojo)", categoria: "Medianas", imagen: "media_204.jpeg" },
-      { id: 205, nombre: "Bob Esponja Cangreburgers Patrón (Blanco)", categoria: "Medianas", imagen: "media_205.jpeg" },
-      { id: 206, nombre: "Bob Esponja Calamardo \"Squidward\" (Crema)", categoria: "Medianas", imagen: "media_206.jpeg" },
-      { id: 207, nombre: "Bob Esponja Medusas Patrón (Celeste)", categoria: "Medianas", imagen: "media_207.jpeg" },
-      { id: 208, nombre: "Bob Esponja Balde de Carnada / Chum Bucket (Rosado)", categoria: "Medianas", imagen: "media_208.jpeg" },
-      { id: 209, nombre: "Bob Esponja Parche Circular (Blanco / Azul)", categoria: "Medianas", imagen: "media_209.jpeg" },
-      { id: 210, nombre: "Bob Esponja Gary el Caracol (Azul Marino)", categoria: "Medianas", imagen: "media_210.jpeg" },
-      { id: 211, nombre: "Bob Esponja Cara Expresión (Amarillo)", categoria: "Medianas", imagen: "media_211.jpeg" },
-      { id: 212, nombre: "Bob Esponja Cara y Franjas (Azul Marino / Verde / Rojo)", categoria: "Medianas", imagen: "media_212.jpeg" },
-      { id: 213, nombre: "Bob Esponja Patricio y Franjas (Blanco / Azul / Rojo)", categoria: "Medianas", imagen: "media_213.jpeg" },
-      { id: 214, nombre: "Snoopy Peanuts Logo (Blanco / Verde)", categoria: "Medianas", imagen: "media_214.jpeg" },
-      { id: 215, nombre: "Snoopy Silbato y Franjas (Azul Celeste)", categoria: "Medianas", imagen: "media_215.jpeg" },
-      { id: 216, nombre: "Minecraft Creeper (Verde Oliva)", categoria: "Medianas", imagen: "media_216.jpeg" },
-      { id: 217, nombre: "Minecraft Creeper (Verde Neón)", categoria: "Medianas", imagen: "media_217.jpeg" },
-      { id: 218, nombre: "Minecraft Enderman (Gris Oscuro)", categoria: "Medianas", imagen: "media_218.jpeg" },
-      { id: 219, nombre: "Lilo & Stitch Stitch (Rosado)", categoria: "Medianas", imagen: "media_219.jpeg" },
-      { id: 220, nombre: "Lilo & Stitch Stitch (Blanco / Azul)", categoria: "Medianas", imagen: "media_220.jpeg" },
-      { id: 221, nombre: "Hello Kitty Moño y Leopard Print (Blanco / Marrón)", categoria: "Medianas", imagen: "media_221.jpeg" },
-      { id: 222, nombre: "Hello Kitty Cactus Vaquera (Blanco / Rosado)", categoria: "Medianas", imagen: "media_222.jpeg" },
-      { id: 223, nombre: "Hello Kitty Sombrero Vaquero (Crema)", categoria: "Medianas", imagen: "media_223.jpeg" },
-      { id: 224, nombre: "Pokémon Bulbasaur (Gris / Verde Menta)", categoria: "Medianas", imagen: "media_224.jpeg" },
-      { id: 225, nombre: "Pokémon Charmander (Negro / Rojo)", categoria: "Medianas", imagen: "media_225.jpeg" },
-      { id: 226, nombre: "Pokémon Gengar (Gris Oscuro / Morado)", categoria: "Medianas", imagen: "media_226.jpeg" },
-      { id: 227, nombre: "Pokémon Pokébolas (Gris / Rojo)", categoria: "Medianas", imagen: "media_227.jpeg" },
-      { id: 228, nombre: "Pokémon Squirtle (Blanco / Celeste)", categoria: "Medianas", imagen: "media_228.jpeg" },
-      { id: 229, nombre: "Pokémon Pikachu (Gris / Amarillo)", categoria: "Medianas", imagen: "media_229.jpeg" },
-      { id: 230, nombre: "Snoopy \"Free Hugs\" Franjas (Morado / Blanco)", categoria: "Medianas", imagen: "media_230.jpeg" },
-      { id: 231, nombre: "Snoopy en Caseta \"PEANUTS\" (Crema)", categoria: "Medianas", imagen: "media_231.jpeg" },
-      { id: 232, nombre: "Snoopy y Woodstock Patrón (Negro)", categoria: "Medianas", imagen: "media_232.jpeg" },
-      { id: 233, nombre: "Snoopy \"Joe Cool\" Franjas (Rosado / Negro)", categoria: "Medianas", imagen: "media_233.jpeg" },
-      { id: 234, nombre: "Snoopy y Woodstock Patrón de Caras (Gris Jaspeado / Rosado)", categoria: "Medianas", imagen: "media_234.jpeg" },
-      { id: 235, nombre: "Peanuts Charlie Brown Traje Zig-Zag (Amarillo)", categoria: "Medianas", imagen: "media_235.jpeg" },
-      { id: 236, nombre: "Peanuts Snoopy y Lucy \"Good Grief\" (Verde Menta)", categoria: "Medianas", imagen: "media_236.jpeg" },
-      { id: 237, nombre: "Peanuts Personajes Patrón (Celeste Pastel)", categoria: "Medianas", imagen: "media_237.jpeg" },
-      { id: 238, nombre: "Peanuts Woodstock Patrón (Blanco / Amarillo)", categoria: "Medianas", imagen: "media_238.jpeg" },
-      { id: 239, nombre: "Snoopy \"SNOOPY\" (Lila / Morado)", categoria: "Medianas", imagen: "media_239.jpeg" },
-      { id: 240, nombre: "Sanrio My Melody (Rosado)", categoria: "Medianas", imagen: "media_240.jpeg" },
-      { id: 241, nombre: "Sanrio My Melody Patrón de Caras (Rosado Pastel)", categoria: "Medianas", imagen: "media_241.jpeg" },
-      { id: 242, nombre: "Sanrio My Melody y Kuromi \"Besties\" (Lila / Morado)", categoria: "Medianas", imagen: "media_242.jpeg" },
-      { id: 243, nombre: "Sanrio Kuromi Patrón de Caras (Gris / Rosado)", categoria: "Medianas", imagen: "media_243.jpeg" },
-      { id: 244, nombre: "Sanrio Kuromi \"Not Today\" (Rosado / Coral)", categoria: "Medianas", imagen: "media_244.jpeg" },
-      { id: 245, nombre: "Sanrio My Melody \"My Melody\" (Gris Claro)", categoria: "Medianas", imagen: "media_245.jpeg" },
-      { id: 246, nombre: "Sanrio My Melody y Kuromi Corazones (Blanco / Celeste)", categoria: "Medianas", imagen: "media_246.jpeg" },
-      { id: 247, nombre: "Sanrio My Melody y Kuromi (Gris Jaspeado)", categoria: "Medianas", imagen: "media_247.jpeg" },
-      { id: 248, nombre: "Sanrio My Melody Patrón de Caras (Rosado)", categoria: "Medianas", imagen: "media_248.jpeg" },
-      { id: 249, nombre: "Sanrio Kuromi \"Kuromi\" (Lila / Morado)", categoria: "Medianas", imagen: "media_249.jpeg" },
-      { id: 250, nombre: "Sanrio Hello Kitty Moños (Gris Jaspeado / Lila)", categoria: "Medianas", imagen: "media_250.jpeg" },
-      { id: 251, nombre: "Lilo & Stitch \"STITCH\" (Rosado)", categoria: "Cortas", imagen: "media_251.jpeg" },
-      { id: 252, nombre: "Hello Kitty Patrón de Moños (Fucsia Neón)", categoria: "Cortas", imagen: "media_252.jpeg" },
-      { id: 253, nombre: "Sanrio Amigos Caras (Rosado)", categoria: "Cortas", imagen: "media_253.jpeg" },
-      { id: 254, nombre: "El Extraño Mundo de Jack / Jack Skellington (Negro)", categoria: "Cortas", imagen: "media_254.jpeg" },
-      { id: 255, nombre: "El Extraño Mundo de Jack / Jack y Franjas (Negro / Azul Turquesa)", categoria: "Cortas", imagen: "media_255.jpeg" },
-      { id: 256, nombre: "El Extraño Mundo de Jack / Jack y Rosas Patrón (Blanco)", categoria: "Cortas", imagen: "media_256.jpeg" },
-      { id: 257, nombre: "Hello Kitty Guiño (Crema)", categoria: "Cortas", imagen: "media_257.jpeg" },
-      { id: 258, nombre: "Hello Kitty Patrón de Caras (Rosado Pastel)", categoria: "Cortas", imagen: "media_258.jpeg" },
-      { id: 259, nombre: "Hello Kitty Logo \"HELLO KITTY\" (Azul Jaspeado)", categoria: "Cortas", imagen: "media_259.jpeg" },
-      { id: 260, nombre: "Hello Kitty Logo Cursiva \"Hello Kitty\" (Gris Jaspeado)", categoria: "Cortas", imagen: "media_260.jpeg" },
-      { id: 261, nombre: "Hello Kitty \"HELLO KITTY\" (Blanco)", categoria: "Cortas", imagen: "media_261.jpeg" },
-      { id: 262, nombre: "Lilo & Stitch Stitch y Planetas (Crema)", categoria: "Cortas", imagen: "media_262.jpeg" },
-      { id: 263, nombre: "Hello Kitty Cara Grande (Blanco)", categoria: "Cortas", imagen: "media_263.jpeg" },
-      { id: 264, nombre: "Hello Kitty y Franjas (Gris Jaspeado / Rosado)", categoria: "Cortas", imagen: "media_264.jpeg" },
-      { id: 265, nombre: "Hello Kitty Patrón de Caras y Moños (Gris Jaspeado)", categoria: "Cortas", imagen: "media_265.jpeg" },
-      { id: 266, nombre: "Hello Kitty Vestido Azul (Rosado)", categoria: "Cortas", imagen: "media_266.jpeg" },
-      { id: 267, nombre: "Hello Kitty Moños Patrón (Gris Oscuro / Fucsia)", categoria: "Cortas", imagen: "media_267.jpeg" },
-      { id: 268, nombre: "Sanrio Caras Patrón (Rosado)", categoria: "Cortas", imagen: "media_268.jpeg" },
-      { id: 269, nombre: "Pokémon Pokébola Floral (Blanco)", categoria: "Cortas", imagen: "media_269.jpeg" },
-      { id: 270, nombre: "Winnie the Pooh Patrón de Caras (Gris Jaspeado)", categoria: "Cortas", imagen: "media_270.jpeg" },
-      { id: 271, nombre: "Peanuts Sally Brown \"I know everything...\" (Blanco)", categoria: "Cortas", imagen: "media_271.jpeg" },
-      { id: 272, nombre: "Minions Caras y Franjas (Azul / Amarillo)", categoria: "Cortas", imagen: "media_272.jpeg" },
-      { id: 273, nombre: "Lilo & Stitch Stitch \"You & Me\" (Gris Jaspeado)", categoria: "Cortas", imagen: "media_273.jpeg" },
-      { id: 274, nombre: "Harry Potter Lentes y Cicatriz (Rosado)", categoria: "Cortas", imagen: "media_274.jpeg" },
-      { id: 275, nombre: "Winnie the Pooh y Tigger Abrazo (Blanco)", categoria: "Cortas", imagen: "media_275.jpeg" },
-      { id: 276, nombre: "Winnie the Pooh Abrazo (Crema)", categoria: "Cortas", imagen: "media_276.jpeg" },
-      { id: 277, nombre: "Toy Story Marcianitos Franjas (Blanco / Morado)", categoria: "Cortas", imagen: "media_277.jpeg" },
-      { id: 278, nombre: "Toy Story Lotso Oso Patrón (Lila / Morado)", categoria: "Cortas", imagen: "media_278.jpeg" },
-      { id: 279, nombre: "Toy Story Buzz Lightyear (Blanco)", categoria: "Cortas", imagen: "media_279.jpeg" },
-      { id: 280, nombre: "Snoopy y Franjas Arcoíris (Rosado)", categoria: "Cortas", imagen: "media_280.jpeg" },
-      { id: 281, nombre: "Peanuts Woodstock Patrón (Blanco / Amarillo)", categoria: "Cortas", imagen: "media_281.jpeg" },
-      { id: 282, nombre: "Snoopy en Caseta y Franjas (Blanco)", categoria: "Cortas", imagen: "media_282.jpeg" },
-      { id: 283, nombre: "Lilo & Stitch Stitch \"HELLO\" (Negro / Crema)", categoria: "Cortas", imagen: "media_283.jpeg" },
-      { id: 284, nombre: "Lilo & Stitch Stitch Expresiones Patrón (Blanco)", categoria: "Cortas", imagen: "media_284.jpeg" },
-      { id: 285, nombre: "Lilo & Stitch Stitch Patrón (Amarillo)", categoria: "Cortas", imagen: "media_285.jpeg" },
-      { id: 286, nombre: "Lilo & Stitch Stitch con Capa \"WEIRD BE CUTE\" (Gris Jaspeado)", categoria: "Cortas", imagen: "media_286.jpeg" },
-      { id: 287, nombre: "Lilo & Stitch Angel \"Angel\" (Gris Jaspeado)", categoria: "Cortas", imagen: "media_287.jpeg" },
-      { id: 288, nombre: "Lilo & Stitch Stitch y Corazones (Blanco)", categoria: "Cortas", imagen: "media_288.jpeg" },
-      { id: 289, nombre: "Lilo & Stitch Stitch y Scrump (Blanco)", categoria: "Cortas", imagen: "media_289.jpeg" },
-      { id: 290, nombre: "Lilo & Stitch Scrump Patrón (Gris Jaspeado)", categoria: "Cortas", imagen: "media_290.jpeg" },
-      { id: 291, nombre: "Lilo & Stitch Stitch Line Art (Blanco)", categoria: "Cortas", imagen: "media_291.jpeg" },
-      { id: 292, nombre: "Lilo & Stitch Stitch y Franjas (Blanco / Rosado)", categoria: "Cortas", imagen: "media_292.jpeg" },
-      { id: 293, nombre: "Hello Kitty Moño Grande (Rosado)", categoria: "Cortas", imagen: "media_293.jpeg" },
-      { id: 294, nombre: "Hello Kitty Moño Bordado (Blanco)", categoria: "Cortas", imagen: "media_294.jpeg" },
-      { id: 295, nombre: "Hello Kitty Vestido y Moño Grande (Blanco)", categoria: "Cortas", imagen: "media_295.jpeg" },
-      { id: 296, nombre: "Sanrio Amigos Grupo (Blanco)", categoria: "Cortas", imagen: "media_296.jpeg" },
-      { id: 297, nombre: "Ojos y Manitos Imantadas (Verde Menta)", categoria: "Especiales", imagen: "media_297.jpeg", precio: 5 },
-      { id: 298, nombre: "Ojos y Manitos Imantadas (Blanco / Coral)", categoria: "Especiales", imagen: "media_298.jpeg", precio: 5 },
-      { id: 299, nombre: "Ojos y Manitos Imantadas (Celeste / Amarillo)", categoria: "Especiales", imagen: "media_299.jpeg", precio: 5 },
-      { id: 300, nombre: "Ojos y Manitos Imantadas (Negro / Blanco)", categoria: "Especiales", imagen: "media_300.jpeg", precio: 5 },
-      { id: 301, nombre: "Ojos y Manitos Imantadas (Rosado / Blanco)", categoria: "Especiales", imagen: "media_301.jpeg", precio: 5 },
-      { id: 302, nombre: "Ojos y Manitos Imantadas (Amarillo / Blanco)", categoria: "Especiales", imagen: "media_302.jpeg", precio: 5 },
-      { id: 303, nombre: "Ojos y Manitos Imantadas (Azul / Blanco)", categoria: "Especiales", imagen: "media_303.jpeg", precio: 5 },
-      { id: 304, nombre: "Ojos y Manitos Imantadas (Verde / Blanco)", categoria: "Especiales", imagen: "media_304.jpeg", precio: 5 },
-      { id: 305, nombre: "Ojos y Manitos Imantadas (Lila / Blanco)", categoria: "Especiales", imagen: "media_305.jpeg", precio: 5 },
-      { id: 306, nombre: "Ojos y Manitos Imantadas (Rojo / Blanco)", categoria: "Especiales", imagen: "media_306.jpeg", precio: 5 },
-      { id: 307, nombre: "Patas de Gallo (Negro / Amarillo)", categoria: "Especiales", imagen: "media_307.jpeg", precio: 7 },
-      { id: 308, nombre: "Peluditas Sanrio Hello Kitty (Blanco)", categoria: "Especiales", imagen: "media_308.jpeg", precio: 6 },
-      { id: 309, nombre: "Peluditas Sanrio My Melody (Rosado)", categoria: "Especiales", imagen: "media_309.jpeg", precio: 6 },
-      { id: 310, nombre: "Peluditas Sanrio Kuromi (Negro)", categoria: "Especiales", imagen: "media_310.jpeg", precio: 6 },
-      { id: 311, nombre: "Peluditas Sanrio Cinnamoroll (Azul)", categoria: "Especiales", imagen: "media_311.jpeg", precio: 6 },
-      { id: 312, nombre: "Peluditas Disney Stitch (Azul)", categoria: "Especiales", imagen: "media_312.jpeg", precio: 6 },
-      { id: 313, nombre: "Peluditas Disney Lotso (Fucsia)", categoria: "Especiales", imagen: "media_313.jpeg", precio: 6 },
-      { id: 314, nombre: "Peluditas Sanrio Pompompurin (Amarillo)", categoria: "Especiales", imagen: "media_314.jpeg", precio: 6 },
-      { id: 315, nombre: "Peluditas Sanrio Pochacco (Blanco)", categoria: "Especiales", imagen: "media_315.jpeg", precio: 6 },
-      { id: 316, nombre: "Peluditas Sanrio Badtz-Maru (Negro)", categoria: "Especiales", imagen: "media_316.jpeg", precio: 6 },
-      { id: 317, nombre: "Peluditas Sanrio Cinnamoroll (Rosado)", categoria: "Especiales", imagen: "media_317.jpeg", precio: 6 },
-      { id: 318, nombre: "Peluditas Sanrio Pompompurin (Morado / Lila)", categoria: "Especiales", imagen: "media_318.jpeg", precio: 6 },
-      { id: 319, nombre: "Peluditas Disney Pooh (Amarillo)", categoria: "Especiales", imagen: "media_319.jpeg", precio: 6 },
-      { id: 320, nombre: "Peluditas Disney Piglet (Rosado)", categoria: "Especiales", imagen: "media_320.jpeg", precio: 6 },
-      { id: 321, nombre: "Peluditas Disney Tigger (Naranja)", categoria: "Especiales", imagen: "media_321.jpeg", precio: 6 },
-      { id: 322, nombre: "Peluditas Disney Eeyore (Azul)", categoria: "Especiales", imagen: "media_322.jpeg", precio: 6 },
-      { id: 323, nombre: "Peluditas Sanrio Kuromi (Morado)", categoria: "Especiales", imagen: "media_323.jpeg", precio: 6 },
-      { id: 324, nombre: "Peluditas Sanrio My Melody (Rojo)", categoria: "Especiales", imagen: "media_324.jpeg", precio: 6 },
-      { id: 325, nombre: "Peluditas Sanrio Hello Kitty (Rojo)", categoria: "Especiales", imagen: "media_325.jpeg", precio: 6 },
-      { id: 326, nombre: "Peluditas Disney Mickey (Negro / Rojo)", categoria: "Especiales", imagen: "media_326.jpeg", precio: 6 },
-      { id: 327, nombre: "Peluditas Disney Minnie (Rosado / Rojo)", categoria: "Especiales", imagen: "media_327.jpeg", precio: 6 },
-      { id: 328, nombre: "Peluditas Disney Donald (Azul / Blanco)", categoria: "Especiales", imagen: "media_328.jpeg", precio: 6 },
-      { id: 329, nombre: "Set Marvel 15 Pares (Pide más fotos al WhatsApp)", categoria: "Especiales", imagen: "media_329.jpeg", precio: 50 }
-    ];
+  <div class="search"><span>🔍</span><input type="text" id="searchInput" placeholder="Buscar por personaje o diseño..."></div>
 
-    const TELEFONO_WHATSAPP = "584226008475";
+  <div class="cats" id="cats">
+    <button class="cat active" data-cat="Todo" onclick="filtrarCategoria('Todo')">Todo</button>
+    <button class="cat" data-cat="Largas" onclick="filtrarCategoria('Largas')">Largas</button>
+    <button class="cat" data-cat="Medianas" onclick="filtrarCategoria('Medianas')">Medianas</button>
+    <button class="cat" data-cat="Cortas" onclick="filtrarCategoria('Cortas')">Cortas</button>
+    <button class="cat" data-cat="Especiales" onclick="filtrarCategoria('Especiales')">Especiales</button>
+  </div>
 
-    let carrito = {};
-    let categoriaSeleccionada = "Todo";
+  <div class="count" id="modelCount">Cargando modelos...</div>
+  <div class="grid" id="productsGrid"></div>
+  <footer>Precios con descuento Black Friday válidos mientras dure la oferta · Mocha</footer>
+</main>
 
-    function obtenerNumeroImagen(imagen) {
-      const match = imagen.match(/(\d+)/);
-      return match ? parseInt(match[1], 10) : 0;
-    }
+<div class="float-bar" id="floatBar" style="display:none">
+  <button class="btn-float" onclick="openCart()">Ver mi pedido (<span id="floatCount">0</span>) 🛒</button>
+</div>
 
-    function obtenerPrecio(producto) {
-      if (producto.categoria === 'Especiales') {
-        return producto.precio !== undefined ? producto.precio : 5;
-      }
-      if (producto.categoria === 'Medianas') {
-        return 4;
-      }
-      if (producto.categoria === 'Cortas') {
-        return 3;
-      }
-      return 5;
-    }
+<div class="overlay" id="cartModal">
+  <div class="modal">
+    <div class="m-head"><h2>Mi pedido</h2><button class="m-close" onclick="closeCart()">✕</button></div>
+    <div class="m-scroll" id="modalContent"></div>
+  </div>
+</div>
 
-    document.addEventListener("DOMContentLoaded", () => {
-      renderProductos();
+<script>
+/* ===== CONFIGURACIÓN BLACK FRIDAY (edita aquí) ===== */
+const OFERTA_ACTIVA = true;                      // false = quita descuentos y tachados
+const DESCUENTO_VIEJOS = 1;                      // $ de rebaja para los ids 1 al 132
+const DESCUENTO_NUEVOS = 0.5;                    // $ de rebaja para el resto (ids 133 en adelante)
+const FIN_OFERTA = new Date(2026, 11, 3, 23, 59, 59);  // 3 dic 2026 (1 semana desde el 26 nov). Mes 11 = diciembre
+const ULTIMA_VIEJA = 132;                        // ids mayores a este número son mercancía nueva
+const TELEFONO_WHATSAPP = "584226008475";
 
-      document.getElementById('searchInput').addEventListener('input', (e) => {
-        renderProductos(e.target.value);
-      });
-    });
+/* ===== PRODUCTOS =====
+   PEGA AQUÍ TU LISTA COMPLETA: reemplaza todo el bloque "const productos = [ ... ];"
+   por el que ya tienes en tu página actual. Los 4 de abajo son solo de ejemplo. */
+const productos = [
+  { id: 1, nombre: "Stitch Rayas (Gris / Azul)", categoria: "Largas", imagen: "media_1.jpeg" },
+  { id: 219, nombre: "Lilo & Stitch Stitch (Rosado)", categoria: "Medianas", imagen: "media_219.jpeg" },
+  { id: 251, nombre: "Lilo & Stitch \"STITCH\" (Rosado)", categoria: "Cortas", imagen: "media_251.jpeg" },
+  { id: 308, nombre: "Peluditas Sanrio Hello Kitty (Blanco)", categoria: "Especiales", imagen: "media_308.jpeg", precio: 6 }
+];
+/* ================================================= */
 
-    function filtrarCategoria(cat) {
-      categoriaSeleccionada = cat;
-      const botones = document.querySelectorAll('.cat-btn');
-      botones.forEach(btn => {
-        if ((cat === 'Todo' && btn.innerText.trim() === 'Todo') || btn.innerText.trim() === cat) {
-          btn.classList.add('active');
-        } else {
-          btn.classList.remove('active');
-        }
-      });
-      const searchVal = document.getElementById('searchInput').value;
-      renderProductos(searchVal);
-    }
+let carrito = {};
+let categoriaSel = "Todo";
 
-    function renderProductos(filtroTexto = '') {
-      const grid = document.getElementById('productsGrid');
-      grid.innerHTML = '';
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const fmt = n => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
+const numImg = img => { const m = img.match(/(\d+)/); return m ? parseInt(m[1], 10) : 0; };
+const esNuevo = p => p.id > ULTIMA_VIEJA;
+const descuentoDe = p => esNuevo(p) ? DESCUENTO_NUEVOS : DESCUENTO_VIEJOS;
 
-      const termino = filtroTexto.toLowerCase().trim();
+function precioBase(p) {
+  if (p.categoria === 'Especiales') return p.precio !== undefined ? p.precio : 5;
+  if (p.categoria === 'Medianas') return 4;
+  if (p.categoria === 'Cortas') return 3;
+  return 5;
+}
+function precioFinal(p) { return OFERTA_ACTIVA ? precioBase(p) - descuentoDe(p) : precioBase(p); }
 
-      const productosFiltrados = productos.filter(p => {
-        const coincideCat = (categoriaSeleccionada === 'Todo') || (p.categoria === categoriaSeleccionada);
-        const coincideTexto = p.nombre.toLowerCase().includes(termino) || p.id.toString() === termino;
-        return coincideCat && coincideTexto;
-      }).sort((a, b) => {
-        const numA = obtenerNumeroImagen(a.imagen);
-        const numB = obtenerNumeroImagen(b.imagen);
-        const esViejaA = numA <= 132;
-        const esViejaB = numB <= 132;
-        if (esViejaA === esViejaB) return 0;
-        return esViejaA ? 1 : -1;
-      });
+/* Cinta superior */
+(function () {
+  const msg = '🔥 BLACK FRIDAY MOCHA · APROVECHA LOS DESCUENTOS · 🆕 MERCANCÍA NUEVA · ENVÍA TU PEDIDO POR WHATSAPP ';
+  if (OFERTA_ACTIVA) document.getElementById('tickerTrack').textContent = msg.repeat(3);
+  else document.querySelector('.ticker').style.display = 'none';
+})();
 
-      document.getElementById('modelCount').innerText = `Mostrando ${productosFiltrados.length} modelo(s)`;
+/* Cuenta regresiva */
+function tick() {
+  const diff = FIN_OFERTA - new Date();
+  const z = n => String(n).padStart(2, '0');
+  if (diff <= 0) {
+    document.getElementById('countdown').style.display = 'none';
+    document.getElementById('cdLabel').textContent = '¡Gracias por acompañarnos en Black Friday!';
+    return;
+  }
+  document.getElementById('cdD').textContent = z(Math.floor(diff / 864e5));
+  document.getElementById('cdH').textContent = z(Math.floor(diff / 36e5) % 24);
+  document.getElementById('cdM').textContent = z(Math.floor(diff / 6e4) % 60);
+  document.getElementById('cdS').textContent = z(Math.floor(diff / 1e3) % 60);
+}
+tick(); setInterval(tick, 1000);
 
-      productosFiltrados.forEach(prod => {
-        const precio = obtenerPrecio(prod);
-        const enCarrito = carrito[prod.id] || 0;
+document.addEventListener('DOMContentLoaded', () => {
+  renderProductos();
+  document.getElementById('searchInput').addEventListener('input', e => renderProductos(e.target.value));
+});
 
-        const card = document.createElement('div');
-        card.className = 'card';
+function filtrarCategoria(cat) {
+  categoriaSel = cat;
+  document.querySelectorAll('.cat').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+  renderProductos(document.getElementById('searchInput').value);
+}
 
-        let controlHTML = '';
-        if (enCarrito > 0) {
-          controlHTML = `
-            <div class="card-qty-controls">
-              <button class="btn-qty-mini" onclick="cambiarCantidad(${prod.id}, -1)">-</button>
-              <span class="qty-display">${enCarrito}</span>
-              <button class="btn-qty-mini" onclick="cambiarCantidad(${prod.id}, 1)">+</button>
-            </div>
-          `;
-        } else {
-          controlHTML = `
-            <button class="btn-add" onclick="cambiarCantidad(${prod.id}, 1)">+ Agregar</button>
-          `;
-        }
+function renderProductos(filtro = '') {
+  const grid = document.getElementById('productsGrid');
+  grid.innerHTML = '';
+  const t = filtro.toLowerCase().trim();
 
-        card.innerHTML = `
-          <div class="card-img-wrap">
-            <img src="${prod.imagen}" alt="${prod.nombre}" class="card-img" onerror="this.src='https://via.placeholder.com/200?text=Mocha'">
+  const lista = productos.filter(p => {
+    const okCat = categoriaSel === 'Todo' || p.categoria === categoriaSel;
+    return okCat && (p.nombre.toLowerCase().includes(t) || p.id.toString() === t);
+  }).sort((a, b) => (esNuevo(b) - esNuevo(a)));
+
+  document.getElementById('modelCount').textContent = `Mostrando ${lista.length} modelo(s)`;
+
+  lista.forEach(p => {
+    const base = precioBase(p), fin = precioFinal(p), q = carrito[p.id] || 0;
+    const ctrl = q > 0
+      ? `<div class="qty"><button onclick="cambiarCantidad(${p.id},-1)">-</button><span>${q}</span><button onclick="cambiarCantidad(${p.id},1)">+</button></div>`
+      : `<button class="btn-add" onclick="cambiarCantidad(${p.id},1)">+ Agregar</button>`;
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="img-wrap">
+        <img src="${p.imagen}" alt="${esc(p.nombre)}" onerror="this.src='https://via.placeholder.com/200?text=Mocha'">
+        ${OFERTA_ACTIVA ? '<span class="tag off">🔥 OFERTA</span>' : ''}
+        ${esNuevo(p) ? '<span class="tag new">🆕 NUEVO</span>' : ''}
+      </div>
+      <div class="c-body">
+        <div>
+          <div class="c-title">${esc(p.nombre)}</div>
+          <div class="price-row">
+            ${OFERTA_ACTIVA ? `<span class="old">${fmt(base)}</span>` : ''}
+            <span class="new-p">${fmt(fin)}</span>
           </div>
-          <div class="card-content">
-            <div>
-              <div class="card-title">${prod.nombre}</div>
-              <div class="card-price">$${precio}</div>
-            </div>
-            ${controlHTML}
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function cambiarCantidad(id, delta) {
-      if (!carrito[id]) carrito[id] = 0;
-      carrito[id] += delta;
-      if (carrito[id] <= 0) {
-        delete carrito[id];
-      }
-      actualizarCarritoUI();
-      renderProductos(document.getElementById('searchInput').value);
-    }
-
-    function eliminarProducto(id) {
-      delete carrito[id];
-      actualizarCarritoUI();
-      renderProductos(document.getElementById('searchInput').value);
-    }
-
-    function actualizarCarritoUI() {
-      const totalItems = Object.values(carrito).reduce((acc, qty) => acc + qty, 0);
-      document.getElementById('cartCountBadge').innerText = totalItems;
-      document.getElementById('floatingCount').innerText = totalItems;
-
-      const floatingBar = document.getElementById('floatingCartBar');
-      if (totalItems > 0) {
-        floatingBar.style.display = 'flex';
-      } else {
-        floatingBar.style.display = 'none';
-      }
-
-      if (document.getElementById('cartModal').classList.contains('active')) {
-        renderModalCart();
-      }
-    }
-
-    function openCartModal() {
-      document.getElementById('cartModal').classList.add('active');
-      renderModalCart();
-    }
-
-    function closeCartModal() {
-      document.getElementById('cartModal').classList.remove('active');
-    }
-
-    function renderModalCart() {
-      const container = document.getElementById('modalCartContent');
-      const itemIds = Object.keys(carrito);
-
-      if (itemIds.length === 0) {
-        container.innerHTML = `<div class="empty-cart-msg">Tu pedido está vacío 🛒<br>¡Agrega algunos diseños para comenzar!</div>`;
-        return;
-      }
-
-      let itemsHTML = '<div class="cart-items-container">';
-      let totalUSD = 0;
-
-      itemIds.forEach(id => {
-        const prod = productos.find(p => p.id == id);
-        if (!prod) return;
-        const qty = carrito[id];
-        const precio = obtenerPrecio(prod);
-        const subtotal = precio * qty;
-        totalUSD += subtotal;
-
-        itemsHTML += `
-          <div class="cart-item-row">
-            <img src="${prod.imagen}" alt="${prod.nombre}" class="cart-item-img" onerror="this.src='https://via.placeholder.com/60?text=Mocha'">
-            <div class="cart-item-details">
-              <span class="cart-item-name">${prod.nombre}</span>
-              <span class="cart-item-subtext">$${precio} c/u &bull; Subtotal: $${subtotal}</span>
-              <div class="cart-item-qty-row">
-                <button class="btn-circle-qty" onclick="cambiarCantidad(${prod.id}, -1)">-</button>
-                <span class="cart-qty-num">${qty}</span>
-                <button class="btn-circle-qty" onclick="cambiarCantidad(${prod.id}, 1)">+</button>
-              </div>
-            </div>
-            <button class="btn-quitar-item" onclick="eliminarProducto(${prod.id})" title="Eliminar">🗑️</button>
-          </div>
-        `;
-      });
-
-      itemsHTML += '</div>';
-
-      const formHTML = `
-        <div class="cart-form-section">
-          <div class="cart-summary-box">
-            <div class="summary-row">
-              <span>Total acumulado:</span>
-              <span>$${totalUSD}</span>
-            </div>
-            <div class="summary-row total-row">
-              <span>Total a pagar:</span>
-              <span class="summary-total-price">$${totalUSD}</span>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Nombre y Apellido *</label>
-            <input type="text" id="clienteNombre" class="form-input" placeholder="Ej: María Pérez">
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Método de Pago / Entrega *</label>
-            <input type="text" id="clienteNotas" class="form-input" placeholder="Ej: Pago Móvil / Delivery">
-          </div>
-
-          <button class="btn-submit-whatsapp" onclick="enviarWhatsApp(${totalUSD})">
-            <svg class="whatsapp-icon-svg" viewBox="0 0 24 24">
-              <path d="M12.031 0C5.385 0 0 5.388 0 12.035c0 2.124.553 4.197 1.602 6.013L0 24l6.138-1.574a12.022 12.022 0 005.893 1.536h.005c6.645 0 12.032-5.39 12.032-12.037C24.068 5.388 18.678 0 12.031 0zm0 22.032c-1.802 0-3.57-.484-5.116-1.4l-.367-.218-3.8 0.974 1.012-3.702-.239-.38a9.992 9.992 0 01-1.532-5.271c0-5.534 4.502-10.035 10.042-10.035 5.538 0 10.04 4.501 10.04 10.035 0 5.536-4.502 10.037-10.04 10.037z"/>
-            </svg>
-            Enviar Pedido por WhatsApp
-          </button>
         </div>
-      `;
+        ${ctrl}
+      </div>`;
+    grid.appendChild(card);
+  });
+}
 
-      container.innerHTML = itemsHTML + formHTML;
-    }
+function cambiarCantidad(id, d) {
+  carrito[id] = (carrito[id] || 0) + d;
+  if (carrito[id] <= 0) delete carrito[id];
+  actualizarUI();
+  renderProductos(document.getElementById('searchInput').value);
+}
+function eliminarProducto(id) {
+  delete carrito[id];
+  actualizarUI();
+  renderProductos(document.getElementById('searchInput').value);
+}
+function actualizarUI() {
+  const total = Object.values(carrito).reduce((a, b) => a + b, 0);
+  document.getElementById('cartBadge').textContent = total;
+  document.getElementById('floatCount').textContent = total;
+  document.getElementById('floatBar').style.display = total > 0 ? 'flex' : 'none';
+  if (document.getElementById('cartModal').classList.contains('active')) renderModal();
+}
+function openCart() { document.getElementById('cartModal').classList.add('active'); renderModal(); }
+function closeCart() { document.getElementById('cartModal').classList.remove('active'); }
 
-    function enviarWhatsApp(totalUSD) {
-      const nombre = document.getElementById('clienteNombre')?.value.trim() || 'Cliente';
-      const notas = document.getElementById('clienteNotas')?.value.trim() || 'No especificado';
+function renderModal() {
+  const box = document.getElementById('modalContent');
+  const ids = Object.keys(carrito);
+  if (!ids.length) { box.innerHTML = '<div class="empty">Tu pedido está vacío 🛒<br>¡Agrega algunos diseños para comenzar!</div>'; return; }
 
-      let mensaje = `*¡Hola Mocha! Quisiera realizar un pedido:*\n\n`;
-      mensaje += `👤 *Cliente:* ${nombre}\n`;
-      mensaje += `📝 *Método / Notas:* ${notas}\n\n`;
-      mensaje += `🛍️ *PRODUCTOS SELECCIONADOS:*\n`;
+  let totalViejo = 0, totalNuevo = 0, html = '<div class="items">';
+  ids.forEach(id => {
+    const p = productos.find(x => x.id == id);
+    if (!p) return;
+    const q = carrito[id], base = precioBase(p), fin = precioFinal(p);
+    totalViejo += base * q; totalNuevo += fin * q;
+    html += `
+      <div class="row">
+        <img src="${p.imagen}" alt="${esc(p.nombre)}" onerror="this.src='https://via.placeholder.com/60?text=Mocha'">
+        <div class="row-d">
+          <span class="row-n">${esc(p.nombre)}</span>
+          <span class="row-s">${OFERTA_ACTIVA ? `<s>${fmt(base)}</s> ` : ''}${fmt(fin)} c/u &bull; Subtotal: ${fmt(fin * q)}</span>
+          <div class="row-q">
+            <button onclick="cambiarCantidad(${p.id},-1)">-</button><b>${q}</b><button onclick="cambiarCantidad(${p.id},1)">+</button>
+          </div>
+        </div>
+        <button class="del" onclick="eliminarProducto(${p.id})" title="Eliminar">🗑️</button>
+      </div>`;
+  });
+  html += '</div>';
 
-      Object.keys(carrito).forEach(id => {
-        const prod = productos.find(p => p.id == id);
-        if (prod) {
-          const qty = carrito[id];
-          const precio = obtenerPrecio(prod);
-          mensaje += `• ${prod.nombre} (x${qty}) - $${precio * qty}\n`;
-        }
-      });
+  const ahorro = totalViejo - totalNuevo;
+  html += `
+    <div class="form">
+      <div class="sum">
+        ${OFERTA_ACTIVA ? `
+        <div class="sum-r"><span>Precio normal:</span><s>${fmt(totalViejo)}</s></div>
+        <div class="sum-r save"><span>🔥 Ahorro Black Friday:</span><span>-${fmt(ahorro)}</span></div>` : ''}
+        <div class="sum-r total"><span>Total a pagar:</span><b>${fmt(totalNuevo)}</b></div>
+      </div>
+      <div class="fg"><label>Nombre y Apellido *</label><input type="text" id="clienteNombre" placeholder="Ej: María Pérez"></div>
+      <div class="fg"><label>Método de Pago / Entrega *</label><input type="text" id="clienteNotas" placeholder="Ej: Pago Móvil / Delivery"></div>
+      <button class="btn-wa" onclick="enviarWhatsApp(${totalNuevo}, ${ahorro})">Enviar Pedido por WhatsApp</button>
+    </div>`;
+  box.innerHTML = html;
+}
 
-      mensaje += `\n💵 *TOTAL ESTIMADO: $${totalUSD}*\n`;
-      mensaje += `\nQuedo atento para completar la orden. ¡Gracias!`;
-
-      const url = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
-      window.open(url, '_blank');
-    }
-  </script>
+function enviarWhatsApp(total, ahorro) {
+  const nombre = document.getElementById('clienteNombre')?.value.trim() || 'Cliente';
+  const notas = document.getElementById('clienteNotas')?.value.trim() || 'No especificado';
+  let m = `*¡Hola Mocha! Quisiera realizar un pedido${OFERTA_ACTIVA ? ' de BLACK FRIDAY 🔥' : ''}:*\n\n`;
+  m += `👤 *Cliente:* ${nombre}\n📝 *Método / Notas:* ${notas}\n\n🛍️ *PRODUCTOS SELECCIONADOS:*\n`;
+  Object.keys(carrito).forEach(id => {
+    const p = productos.find(x => x.id == id);
+    if (p) m += `• ${p.nombre} (x${carrito[id]}) - ${fmt(precioFinal(p) * carrito[id])}\n`;
+  });
+  if (OFERTA_ACTIVA) m += `\n🔥 *Ahorro Black Friday:* ${fmt(ahorro)}`;
+  m += `\n💵 *TOTAL ESTIMADO: ${fmt(total)}*\n\nQuedo atento para completar la orden. ¡Gracias!`;
+  window.open(`https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(m)}`, '_blank');
+}
+</script>
 </body>
 </html>
